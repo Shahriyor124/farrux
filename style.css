@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0d47a1 0%, #1a237e 100%);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.business-card {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    height: 350px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* LEFT SIDE - DARK WITH EMBLEM */
+.card-left {
+    flex: 1;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-left::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+        );
+    background-size: 100% 2px;
+    pointer-events: none;
+}
+
+.emblem-box {
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.emblem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.3));
+}
+
+.company-info {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.company-info h2 {
+    color: #e8f5e9;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.company-info p {
+    color: #90a4ae;
+    font-size: 14px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+/* RIGHT SIDE - CONTACT INFO */
+.card-right {
+    flex: 1.2;
+    background: linear-gradient(135deg, #37474f 0%, #455a64 100%);
+    padding: 35px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #eceff1;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(25, 118, 210, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.header-section {
+    position: relative;
+    z-index: 1;
+}
+
+.header-section h1 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.header-section .title {
+    color: #1976d2;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 3px 0;
+    letter-spacing: 0.5px;
+}
+
+.header-section .title-en {
+    color: #90a4ae;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+.divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #1976d2, transparent);
+    margin: 15px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-section {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.contact-icon {
+    color: #1976d2;
+    font-size: 16px;
+    min-width: 20px;
+    margin-top: 2px;
+}
+
+.contact-details p {
+    color: #eceff1;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.social-section {
+    position: relative;
+    z-index: 1;
+}
+
+.social-label {
+    color: #1976d2;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-links a {
+    color: #eceff1;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border: 1px solid #1976d2;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #1976d2;
+    color: white;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .business-card {
+        flex-direction: column;
+        height: auto;
+        max-width: 400px;
+    }
+
+    .card-left {
+        padding: 30px 20px;
+    }
+
+    .card-right {
+        padding: 30px 20px;
+    }
+
+    .header-section h1 {
+        font-size: 24px;
+    }
+
+    .emblem-box {
+        width: 100px;
+        height: 100px;
+    }
+
+    .company-info h2 {
+        font-size: 24px;
+    }
+}
